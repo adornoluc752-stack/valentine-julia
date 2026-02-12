@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Julia ❤️</title>
+
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: pink;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.main-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.4);
+    padding: 40px 60px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 2;
+    min-width: 350px;
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#question {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.buttons-container {
+    position: relative;
+    width: 300px;
+    height: 120px;
+    margin: auto;
+}
+
+button {
+    font-size: 22px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#yes {
+    background-color: green;
+    color: white;
+    position: absolute;
+    left: 40px;
+    top: 40px;
+}
+
+#no {
+    background-color: red;
+    color: white;
+    position: absolute;
+    left: 160px;
+    top: 40px;
+}
+
+#message {
+    font-size: 32px;
+    color: darkred;
+    display: none;
+}
+
+.horse {
+    position: absolute;
+    font-size: 45px;
+    animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+.explosion-heart {
+    position: absolute;
+    font-size: 35px;
+    pointer-events: none;
+    animation: explode 1.5s forwards;
+}
+
+@keyframes explode {
+    from {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.screen-heart {
+    position: absolute;
+    font-size: 30px;
+    animation: floatScreen 3s infinite ease-in-out;
+}
+
+@keyframes floatScreen {
+    0% { transform: translateY(0);}
+    50% { transform: translateY(-15px);}
+    100% { transform: translateY(0);}
+}
+
+.final-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 50px;
+    color: darkred;
+    text-align: center;
+    z-index: 5;
+    animation: appear 3s ease forwards;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translate(-50%, -30%);}
+    to { opacity: 1; transform: translate(-50%, -50%);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="horse" style="top:10%; left:5%;">🐎</div>
+<div class="horse" style="top:20%; right:5%;">🐎</div>
+<div class="horse" style="bottom:10%; left:10%;">🐎</div>
+<div class="horse" style="bottom:15%; right:10%;">🐎</div>
+
+<div class="main-container" id="main">
+
+<div id="content">
+
+<div id="question">
+Veux-tu être ma Valentine, Julia ? ❤️
+</div>
+
+<div class="buttons-container" id="buttons">
+<button id="yes">Oui</button>
+<button id="no">Non</button>
+</div>
+
+<div id="message">
+Je le savais déjà, Julia… tu viens officiellement de faire de moi le plus heureux des copains ❤️
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const yesButton = document.getElementById("yes");
+const noButton = document.getElementById("no");
+const container = document.getElementById("buttons");
+const message = document.getElementById("message");
+const question = document.getElementById("question");
+const main = document.getElementById("main");
+
+/* variable de contrôle */
+let nonClique = false;
+
+/* Bouton NON */
+noButton.onclick = () => {
+
+    /* enregistrer qu'elle a cliqué */
+    nonClique = true;
+
+    /* déplacement */
+    const maxX = container.clientWidth - noButton.offsetWidth;
+    const maxY = container.clientHeight - noButton.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+};
+
+/* Bouton OUI */
+yesButton.onclick = () => {
+
+    /* si elle n'a pas cliqué sur NON, rien ne se passe */
+    if (!nonClique) {
+        return;
+    }
+
+    /* sinon tout fonctionne normalement */
+
+    question.style.display = "none";
+    container.style.display = "none";
+
+    message.style.display = "block";
+
+    massiveExplosion();
+
+    setTimeout(fillScreenWithHearts, 15000);
+};
+
+/* Explosion massive */
+function massiveExplosion() {
+
+    const count = 300;
+
+    for (let i = 0; i < count; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+        heart.className = "explosion-heart";
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        const x = (Math.random() - 0.5) * window.innerWidth * 1.5 + "px";
+        const y = (Math.random() - 0.5) * window.innerHeight * 1.5 + "px";
+
+        heart.style.setProperty("--x", x);
+        heart.style.setProperty("--y", y);
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1500);
+    }
+}
+
+/* écran final */
+function fillScreenWithHearts() {
+
+    main.style.display = "none";
+
+    for (let i = 0; i < 200; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+        heart.className = "screen-heart";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(heart);
+    }
+
+    const final = document.createElement("div");
+
+    final.innerHTML = "Je t’aime mon Amour ❤️";
+    final.className = "final-message";
+
+    document.body.appendChild(final);
+}
+
+</script>
+</body>
+</html>
